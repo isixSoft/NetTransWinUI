@@ -8,11 +8,11 @@ public sealed partial class SegmentItem : ObservableObject
     public string Id { get; }
 
     [ObservableProperty]
-    private string _label;
+    public partial string Label { get; set; }
 
     public SegmentItem(string id, string label)
     {
         Id = id;
-        _label = label;
+        Label = label;
     }
 }

@@ -20,12 +20,12 @@ public sealed partial class DownloadItemViewModel : ObservableObject
     public DownloadItemViewModel(DownloadTask model)
     {
         Model = model;
-        _done = model.Done;
-        _speed = model.Speed;
-        _status = model.Status;
-        _connections = model.Connections;
-        _priority = model.Priority;
-        _speedLimit = model.SpeedLimit;
+        Done = model.Done;
+        Speed = model.Speed;
+        Status = model.Status;
+        Connections = model.Connections;
+        Priority = model.Priority;
+        SpeedLimit = model.SpeedLimit;
     }
 
     public int Id => Model.Id;
@@ -43,13 +43,13 @@ public sealed partial class DownloadItemViewModel : ObservableObject
     public double[] SpeedHistory => Model.SpeedHistory;
     public IReadOnlyList<LogEntry> Log => Model.Log;
 
-    [ObservableProperty] private long _done;
-    [ObservableProperty] private double _speed;
-    [ObservableProperty] private DownloadStatus _status;
-    [ObservableProperty] private int _connections;
-    [ObservableProperty] private TaskPriority _priority;
-    [ObservableProperty] private string _speedLimit;
-    [ObservableProperty] private bool _isSelected;
+    [ObservableProperty] public partial long Done { get; set; }
+    [ObservableProperty] public partial double Speed { get; set; }
+    [ObservableProperty] public partial DownloadStatus Status { get; set; }
+    [ObservableProperty] public partial int Connections { get; set; }
+    [ObservableProperty] public partial TaskPriority Priority { get; set; }
+    [ObservableProperty] public partial string SpeedLimit { get; set; }
+    [ObservableProperty] public partial bool IsSelected { get; set; }
 
     /// <summary>Set when the server holds a newer build; the kernel clears it on redownload.</summary>
     public NewVersionInfo? NewerVersion => Model.NewerVersion;

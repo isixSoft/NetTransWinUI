@@ -11,6 +11,10 @@
     <UseWinUI>true</UseWinUI>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- partial properties (C# 13 preview): [ObservableProperty] on partial
+         properties instead of fields avoids MVVMTK0045 (WinRT/AOT-incompatible
+         generated code for UWP/WinUI). -->
+    <LangVersion>preview</LangVersion>
     <!-- NativeMethods uses [LibraryImport], whose source-generated stubs are unsafe. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 

@@ -43,12 +43,12 @@ public sealed partial class ShellViewModel : ObservableObject
         _settingsStore = settingsStore;
         Settings = settingsStore.Load();
 
-        _denseRows = Settings.DenseRows;
-        _sortKey = Settings.SortKey;
-        _sortDirection = Settings.SortDirection;
-        _showInspector = Settings.ShowInspector;
-        _showIsland = Settings.ShowIsland;
-        _edgeHide = Settings.EdgeHide;
+        DenseRows = Settings.DenseRows;
+        SortKey = Settings.SortKey;
+        SortDirection = Settings.SortDirection;
+        ShowInspector = Settings.ShowInspector;
+        ShowIsland = Settings.ShowIsland;
+        EdgeHide = Settings.EdgeHide;
 
         Manager.Tasks.CollectionChanged += OnTasksChanged;
         Manager.Ticked += OnManagerTicked;
@@ -69,30 +69,30 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     // ── list state ────────────────────────────────────────────────────────
-    [ObservableProperty] private string _tab = "all";           // all | active | done
-    [ObservableProperty] private string _category = "all";
-    [ObservableProperty] private string _query = "";
-    [ObservableProperty] private bool _isSearchOpen;
-    [ObservableProperty] private string _sortKey;               // added | name | size | progress | speed
-    [ObservableProperty] private string _sortDirection;         // asc | desc
-    [ObservableProperty] private bool _denseRows;
-    [ObservableProperty] private bool _isListExpanded;
+    [ObservableProperty] public partial string Tab { get; set; } = "all";        // all | active | done
+    [ObservableProperty] public partial string Category { get; set; } = "all";
+    [ObservableProperty] public partial string Query { get; set; } = "";
+    [ObservableProperty] public partial bool IsSearchOpen { get; set; }
+    [ObservableProperty] public partial string SortKey { get; set; }              // added | name | size | progress | speed
+    [ObservableProperty] public partial string SortDirection { get; set; }        // asc | desc
+    [ObservableProperty] public partial bool DenseRows { get; set; }
+    [ObservableProperty] public partial bool IsListExpanded { get; set; }
 
-    [ObservableProperty] private int _hiddenCount;
-    [ObservableProperty] private bool _canFold;
-    [ObservableProperty] private bool _isEmpty;
-    [ObservableProperty] private DownloadItemViewModel? _current;
+    [ObservableProperty] public partial int HiddenCount { get; set; }
+    [ObservableProperty] public partial bool CanFold { get; set; }
+    [ObservableProperty] public partial bool IsEmpty { get; set; }
+    [ObservableProperty] public partial DownloadItemViewModel? Current { get; set; }
 
     // ── shell layers ──────────────────────────────────────────────────────
-    [ObservableProperty] private bool _showInspector;
-    [ObservableProperty] private bool _showIsland;
-    [ObservableProperty] private bool _edgeHide;
-    [ObservableProperty] private bool _bossMode;
-    [ObservableProperty] private string? _activeSheet;          // add | batch | torrent | sniff | prefs
-    [ObservableProperty] private string? _toast;
-    [ObservableProperty] private DownloadItemViewModel? _banner;
-    [ObservableProperty] private bool _isDropTarget;
-    [ObservableProperty] private string _pendingUrl = "https://";
+    [ObservableProperty] public partial bool ShowInspector { get; set; }
+    [ObservableProperty] public partial bool ShowIsland { get; set; }
+    [ObservableProperty] public partial bool EdgeHide { get; set; }
+    [ObservableProperty] public partial bool BossMode { get; set; }
+    [ObservableProperty] public partial string? ActiveSheet { get; set; }        // add | batch | torrent | sniff | prefs
+    [ObservableProperty] public partial string? Toast { get; set; }
+    [ObservableProperty] public partial DownloadItemViewModel? Banner { get; set; }
+    [ObservableProperty] public partial bool IsDropTarget { get; set; }
+    [ObservableProperty] public partial string PendingUrl { get; set; } = "https://";
 
     // ── derived header readouts ───────────────────────────────────────────
     public int ActiveCount => Scoped().Count(t => !t.IsDone);
